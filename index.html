@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ It's Time to Celebrate ✨</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif;}
+        body {
+            background: linear-gradient(135deg, #ffd6e0 0%, #ffc2d1 50%, #ffe6ea 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .heart {
+            position: fixed;
+            font-size: 20px;
+            color: #ff6b9d;
+            animation: float 4s ease-in-out infinite;
+            z-index: 1;
+            opacity: 0.6;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .header h1 {
+            font-size: 2.5em;
+            color: #d63384;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .header p {color: #ad2b6e; font-size: 1.2em; margin-top: 10px;}
+        .menu {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.7);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+        .menu-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #ff75ab, #ff4d8d);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 77, 141, 0.3);
+        }
+        .menu-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 77, 141, 0.4);
+        }
+        .content {max-width: 800px; margin: 0 auto; padding: 30px 20px; position: relative; z-index: 2;}
+        .page {
+            display: none;
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(214, 51, 132, 0.15);
+            animation: fadeIn 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page h2 {color: #d63384; text-align: center; margin-bottom: 25px; font-size: 1.8em;}
+        .page p {color: #555; line-height: 1.8; font-size: 1.1em;}
+        .gallery {width: 100%;}
+        .gallery img {width: 100%; height: auto; border-radius: 15px; object-fit: cover;}
+        .reasons {list-style: none; padding: 0;}
+        .reasons li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #ffd6e0;
+            font-size: 1.05em;
+            color: #666;
+        }
+        .reasons li:before {content: "💕"; margin-right: 10px;}
+        .cake {text-align: center; font-size: 80px; margin: 20px 0;}
+        .signature {text-align: right; margin-top: 30px; font-style: italic; color: #d63384;}
+        #fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+            display: none;
+        }
+        .love-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            z-index: 5;
+            animation: fadeOutHearts 3s ease forwards;
+            animation-delay: 2s;
+        }
+        .love-overlay span {font-size: 40px; animation: pulse 0.8s ease-in-out infinite alternate;}
+        @keyframes pulse {from {transform: scale(1);} to {transform: scale(1.3);}}
+        @keyframes fadeOutHearts {to {opacity: 0; visibility: hidden;}}
+        .poem {text-align: center; font-style: italic; line-height: 2;}
+    </style>
+</head>
+<body>
+    <script>
+        const hearts = ['💗', '💕', '💖', '💝', '🌸'];
+        const numHearts = 20;
+        for (let i = 0; i < numHearts; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 4 + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="header">
+        <h1>✨ It's Time to Celebrate ✨</h1>
+        <p>💖 Made just for you 💖</p>
+    </div>
+
+    <div class="menu">
+        <button class="menu-btn" onclick="showPage('home'); launchFireworks()">🎂 Celebration</button>
+        <button class="menu-btn" onclick="showPage('photos')">📸 Our Memories</button>
+        <button class="menu-btn" onclick="showPage('reasons')">💗 Why You</button>
+        <button class="menu-btn" onclick="showPage('message')">💌 Special Message</button>
+    </div>
+
+    <div class="content">
+        <div id="home" class="page">
+            <canvas id="fireworks"></canvas>
+            <h2>🎂 Happy Birthday 🎂</h2>
+            <div class="cake">🎂</div>
+            <div class="poem">
+                <p>
+                    Time has gently brought you once again<br>
+                    to a brand new age, a fresh beginning.<br><br>
+                    It is not merely a number that changes,<br>
+                    but a witness to everything you have walked through —<br>
+                    every wound that fell upon your path,<br>
+                    every prayer you kept in silence,<br>
+                    and the beautiful way you grew<br>
+                    into the person you are today. ✨
+                </p>
+            </div>
+        </div>
+
+        <div id="photos" class="page">
+            <h2>📸 Our Memories</h2>
+            <div class="gallery">
+                <img src="foto.jpg" alt="Our Memories">
+            </div>
+        </div>
+
+        <div id="reasons" class="page">
+            <h2>💗 Why You</h2>
+            <ul class="reasons">
+                <li>You are truly one of a kind</li>
+                <li>My heart finds peace and my mind becomes clear whenever I see your smile</li>
+                <li>You are my place to come home to</li>
+                <li>You are where I pour out every struggle and worry in my life</li>
+                <li>The little attention you always give me makes me incredibly grateful to have you</li>
+                <li>You are the most patient and kind-hearted person I have ever known</li>
+                <li>And so much more... it still wouldn't be enough to explain why I chose you 💖</li>
+            </ul>
+        </div>
+
+        <div id="message" class="page">
+            <div class="love-overlay" id="loveOverlay">
+                <span>❤️</span><span>💕</span><span>💖</span><span>💗</span><span>💝</span>
+                <span>❤️</span><span>💕</span><span>💖</span><span>💗</span><span>💝</span>
+                <span>❤️</span><span>💕</span><span>💖</span><span>💗</span><span>💝</span>
+            </div>
+            <h2>💌 A Special Note for You</h2>
+            <p>
+                Hi my love, happy 22nd birthday to you! ✨<br><br>
+                Do you remember how many storms have come into your life these past 22 years? Do you remember how high the waves were that crashed against you? Do you remember how great the shaking was that brought you down, yet here you still stand?<br><br>
+                I know how heavy the burdens you've carried, but I truly admire you — after everything you've been through, you remain strong. You remain kind. You remain smiling.<br><br>
+                And now, after all of that, I honestly think there is no longer any reason for you to feel insecure, my love. You are truly the best. And remember — no matter what happens, you are never alone. I am here for you. Whenever you need anything, I'm right here. Whenever you need a place to rest, I will always be your home. So please, enjoy today and be truly happy, my babe. 💕<br><br>
+                And you must be ready now — as you grow older, more storms may come. Higher waves may appear. Greater challenges may knock on your door.<br><br>
+                But through it all, remember this: you are one of the most deserving people in this world to be truly happy. Happy birthday, my love. Enjoy your special day. 💖🌸
+            </p>
+            <p class="signature">— Always yours, with all my heart ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const allPages = document.querySelectorAll('.page');
+            allPages.forEach(page => page.style.display = 'none');
+            document.getElementById('home').style.display = 'block';
+        });
+
+        function showPage(pageId) {
+            const allPages = document.querySelectorAll('.page');
+            allPages.forEach(page => page.style.display = 'none');
+            document.getElementById(pageId).style.display = 'block';
+            
+            if (pageId === 'message') {
+                const overlay = document.getElementById('loveOverlay');
+                overlay.style.animation = 'none';
+                overlay.offsetHeight;
+                overlay.style.animation = 'fadeOutHearts 3s ease forwards';
+                overlay.style.animationDelay = '2s';
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function launchFireworks() {
+            const canvas = document.getElementById('fireworks');
+            const homePage = document.getElementById('home');
+            
+            canvas.style.display = 'block';
+            canvas.width = homePage.offsetWidth;
+            canvas.height = homePage.offsetHeight;
+            
+            const ctx = canvas.getContext('2d');
+            const particles = [];
+            const colors = ['#ff4d8d', '#ff75ab', '#ffd700', '#ff6b9d', '#ffffff', '#ffc107'];
+            
+            class Particle {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 5 + 2;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.alpha = 1;
+                    this.color = colors[Math.floor(Math.random() * colors.length)];
+                    this.size = Math.random() * 4 + 2;
+                    this.decay = Math.random() * 0.015 + 0.01;
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += 0.05;
+                    this.alpha -= this.decay;
+                }
+                draw() {
+                    ctx.globalAlpha = this.alpha;
+                    ctx.fillStyle = this.color;
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            
+            function createFirework() {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height * 0.5 + 50;
+                const count = Math.floor(Math.random() * 30) + 30;
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle(x, y));
+                }
+            }
+            
+            let fireworksLaunched = 0;
+            const maxFireworks = 8;
+            const interval = setInterval(() => {
+                if (fireworksLaunched < maxFireworks) {
+                    createFirework();
+                    fireworksLaunched++;
+                }
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update();
+                    particles[i].draw();
+                    if (particles[i].alpha <= 0) particles.splice(i, 1);
+                }
+                if (fireworksLaunched >= maxFireworks && particles.length === 0) clearInterval(interval);
+            }, 50);
+        }
+    </script>
+</body>
+</html>
